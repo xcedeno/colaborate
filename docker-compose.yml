@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  # 1. Base de Datos (Persistencia)
+  db:
+    image: postgres:15-alpine
+    container_name: collaborate-db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: adminpassword
+      POSTGRES_DB: collaborate_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # 2. Redis (Message Broker & Caché) - EL NUEVO JUGADOR
+  redis:
+    image: redis:7-alpine
+    container_name: collaborate-redis
+    ports:
+      - "6379:6379"
+
+  # 3. Backend (Flask + SocketIO)
+  backend:
+    build: ./backend
+    container_name: collaborate-backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend:/app
+    environment:
+      - DATABASE_URL=postgresql://admin:adminpassword@db:5432/collaborate_db
+      - REDIS_URL=redis://redis:6379/0 # Conexión a Redis
+      - SECRET_KEY=supersecret
+    depends_on:
+      - db
+      - redis
+
+  # 4. Frontend (React)
+  frontend:
+    build: ./frontend
+    container_name: collaborate-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:5000
+
+volumes:
+  postgres_data:

@@ -1,0 +1,84 @@
+<div align="center">
+
+# 🔌 Collaborate
+### Gestión de Proyectos en Tiempo Real (SaaS)
+
+> **WebSockets • Redis • Drag & Drop**
+
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-SocketIO-000000?style=for-the-badge&logo=flask&logoColor=white)
+![React](https://img.shields.io/badge/React-Redux-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Redis](https://img.shields.io/badge/Redis-Broker-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+
+</div>
+
+---
+
+## 📖 Descripción
+
+**Collaborate** es una plataforma de gestión de tareas estilo Kanban (similar a Trello) donde la interactividad es instantánea.
+
+A diferencia de las aplicaciones web tradicionales (Request-Response), este proyecto utiliza una arquitectura orientada a eventos. Si un usuario mueve una tarjeta en su pantalla, el servidor propaga el cambio a todos los demás usuarios conectados en milisegundos, sin necesidad de recargar la página.
+
+---
+
+## 🛠️ Arquitectura en Tiempo Real
+
+| Componente | Tecnología | Función |
+| :--- | :--- | :--- |
+| **Backend** | 🐍 **Flask + Eventlet** | Servidor asíncrono que maneja conexiones WebSocket persistentes. |
+| **Message Broker** | 🔴 **Redis** | Bus de mensajería para sincronizar eventos y "Pub/Sub". |
+| **Frontend** | ⚛️ **React + Socket.io** | Cliente que mantiene el túnel abierto y reacciona a eventos del servidor. |
+| **Persistencia** | 🐘 **PostgreSQL** | Almacenamiento seguro y relacional de tableros y tarjetas. |
+
+---
+
+## ⚡ Instalación y Despliegue
+
+### 1. Levantar el Stack
+El entorno requiere 4 servicios coordinados (App, Client, DB, Broker).
+
+```bash
+docker-compose up --build
+```
+
+| Servicio | URL | Descripción |
+| :--- | :--- | :--- |
+| Frontend | http://localhost:5173 | UI Reactiva |
+| Backend API | http://localhost:5000 | HTTP + WS Server |
+| Redis | localhost:6379 | Broker (Interno) |
+
+---
+
+## 📜 Roadmap & Changelog
+
+<details open>
+<summary><b>Ver Progreso del Desarrollo</b></summary>
+
+### [v0.1.0] - Infraestructura Real-Time
+**Sprint 1: WebSockets & Redis**
+- [x] Configuración de Docker Compose con servicio Redis 7.
+- [x] Backend: Implementación de Flask-SocketIO con servidor asíncrono eventlet (Monkey Patching aplicado).
+- [x] Frontend: Cliente socket.io-client configurado para transporte dual (WebSocket/Polling).
+- [x] Prueba de Concepto: Ping-Pong bidireccional exitoso entre React y Flask.
+
+**Sprint 2: Arquitectura de Tableros (Próximamente)**
+- [ ] Modelado de Base de Datos (Boards, Lists, Cards).
+
+**Sprint 3: Interfaz Kanban**
+- [ ] UI de Columnas y Tarjetas.
+
+**Sprint 4: Drag & Drop Local**
+- [ ] Implementación de @dnd-kit.
+
+**Sprint 5: Sincronización en Vivo**
+- [ ] Propagación de eventos de movimiento.
+
+</details>
+
+<br>
+
+<div align="center">
+<sub>Proyecto de Portafolio Nivel 3 - Xavier Jonas Cedeño Febres</sub>
+</div>
