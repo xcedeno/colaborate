@@ -85,8 +85,15 @@ Ahora que tenemos el "teléfono" (WebSockets) funcionando, necesitamos definir d
   - Estilizado CSS flexbox para scroll horizontal y vertical (Look & Feel tipo Trello).
   - Consumo de datos REST para renderizado inicial.
 
-**Sprint 4: Drag & Drop Local**
-- [ ] Implementación de @dnd-kit.
+**Sprint 4: Interactividad Local (Completado)**
+- [x] Integración de librería `@dnd-kit` (Core, Sortable, Utilities).
+- [x] Componente `Card`: Implementación de `useSortable` para transformaciones CSS y listeners de arrastre.
+- [x] Componente `List`: Configuración de `SortableContext` y `useDroppable` para zonas de aterrizaje.
+- [x] Lógica en `Board`:
+  - Algoritmo de detección de colisiones (`closestCorners`).
+  - Manejo de eventos `onDragOver` (Movimiento entre listas).
+  - Manejo de eventos `onDragEnd` (Reordenamiento con `arrayMove`).
+  - Actualización optimista del estado local en React.
 
 **Sprint 5: Sincronización en Vivo**
 - [ ] Propagación de eventos de movimiento.
