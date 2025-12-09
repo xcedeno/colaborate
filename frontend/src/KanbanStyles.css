@@ -1,0 +1,43 @@
+.board-container {
+    display: flex;
+    overflow-x: auto;
+    /* Scroll horizontal si hay muchas columnas */
+    height: calc(100vh - 100px);
+    padding: 20px;
+    gap: 20px;
+    background-color: #0079bf;
+    /* Azul Trello clásico */
+    align-items: flex-start;
+}
+
+.list-container {
+    background-color: #ebecf0;
+    min-width: 272px;
+    width: 272px;
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+}
+
+.list-header {
+    font-weight: bold;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+    color: #172b4d;
+}
+
+.card {
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 1px 0 rgba(9, 30, 66, .25);
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    color: #172b4d;
+}
+
+.card:hover {
+    background-color: #f4f5f7;
+}

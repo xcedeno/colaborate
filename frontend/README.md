@@ -75,8 +75,15 @@ Ahora que tenemos el "teléfono" (WebSockets) funcionando, necesitamos definir d
 1.  **Board:** El tablero general (ej: "Proyecto Web").
 2.  **List:** Las columnas (ej: "Por hacer", "En Progreso"). Necesita un campo `position` para saber en qué orden mostrarlas.
 3.  **Card:** La tarea individual. También necesita `position` para saber si va arriba o abajo de otra.
-**Sprint 3: Interfaz Kanban**
-- [ ] UI de Columnas y Tarjetas.
+
+**Sprint 3: Interfaz Kanban (Completado)**
+- [x] Backend API:
+  - Endpoint `GET /api/boards/<id>` con serialización anidada (Board -> Lists -> Cards).
+  - Endpoint semilla `POST /api/boards/init` para generación rápida de datos de prueba.
+- [x] Frontend Components:
+  - Arquitectura de componentes: `Board` > `List` > `Card`.
+  - Estilizado CSS flexbox para scroll horizontal y vertical (Look & Feel tipo Trello).
+  - Consumo de datos REST para renderizado inicial.
 
 **Sprint 4: Drag & Drop Local**
 - [ ] Implementación de @dnd-kit.

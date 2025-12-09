@@ -1,9 +1,11 @@
 from flask import Flask
+from flask_cors import CORS
 from src.extensions import db, migrate, socketio
 import os
 
 def create_app():
     app = Flask(__name__)
+    CORS(app) # Habilitar CORS para todas las rutas
     
     # Configuración
     app.config['SECRET_KEY'] = 'secret!'
@@ -27,5 +29,7 @@ def create_app():
 
     # Importar eventos de socket (Lo haremos en un momento)
     from src.sockets import main
+    from src.api import boards
+    app.register_blueprint(boards.bp)
 
     return app
