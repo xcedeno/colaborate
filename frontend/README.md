@@ -63,9 +63,18 @@ docker-compose up --build
 - [x] Frontend: Cliente socket.io-client configurado para transporte dual (WebSocket/Polling).
 - [x] Prueba de Concepto: Ping-Pong bidireccional exitoso entre React y Flask.
 
-**Sprint 2: Arquitectura de Tableros (Próximamente)**
-- [ ] Modelado de Base de Datos (Boards, Lists, Cards).
+## 🏗️ Sprint 2: Arquitectura de Tableros (Schema Design)
 
+Ahora que tenemos el "teléfono" (WebSockets) funcionando, necesitamos definir de qué vamos a hablar. Necesitamos una estructura de datos para un tablero Kanban.
+
+### 📋 Project Briefing: Sprint 2
+
+**Objetivo:** Diseñar la base de datos relacional para soportar tableros, listas y tarjetas.
+**Entidades:**
+
+1.  **Board:** El tablero general (ej: "Proyecto Web").
+2.  **List:** Las columnas (ej: "Por hacer", "En Progreso"). Necesita un campo `position` para saber en qué orden mostrarlas.
+3.  **Card:** La tarea individual. También necesita `position` para saber si va arriba o abajo de otra.
 **Sprint 3: Interfaz Kanban**
 - [ ] UI de Columnas y Tarjetas.
 
@@ -82,3 +91,4 @@ docker-compose up --build
 <div align="center">
 <sub>Proyecto de Portafolio Nivel 3 - Xavier Jonas Cedeño Febres</sub>
 </div>
+

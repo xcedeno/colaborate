@@ -12,6 +12,8 @@ def create_app():
     # Inicializar
     db.init_app(app)
     migrate.init_app(app, db)
+
+    from src.models import Board, List, Card
     
    # Inicializar SocketIO con Redis Y FORZANDO CORS AQUÍ TAMBIÉN
     redis_url = os.environ.get('REDIS_URL')
